@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prasanthi & Barnabas Wedding</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:#fffaf0;color:#5a4632;overflow-x:hidden;text-align:center}
+#cover{position:fixed;inset:0;background:radial-gradient(circle at center,#fffdf7,#f3e2bd);z-index:99;display:flex;align-items:center;justify-content:center;padding:22px;transition:1.2s;overflow:auto}
+#cover.hide{opacity:0;transform:scale(1.15);pointer-events:none}
+.frame{border:1px solid #c9a227;outline:1px solid #e6cf8a;outline-offset:8px;padding:30px 20px;max-width:430px;width:100%;background:rgba(255,255,255,.8);box-shadow:0 25px 60px rgba(160,120,40,.25)}
+.mono{font-family:'Great Vibes',cursive;font-size:70px;color:#b8860b;text-shadow:0 2px 10px rgba(201,162,39,.35)}
+.small{letter-spacing:4px;font-size:12px;text-transform:uppercase;color:#9a7b4f}
+.names{font-family:'Great Vibes',cursive;font-size:52px;line-height:1.15;color:#6b4f1d;margin:12px 0}
+button,.btn{display:inline-block;margin-top:20px;padding:15px 30px;border:none;border-radius:50px;color:#fff;font-size:15px;letter-spacing:2px;cursor:pointer;text-decoration:none;background:linear-gradient(110deg,#b8860b,#f1d27a,#b8860b);background-size:200% 100%;animation:shine 2s linear infinite;box-shadow:0 10px 25px rgba(184,134,11,.35)}
+@keyframes shine{to{background-position:200% 0}}
+section{padding:65px 22px;max-width:720px;margin:auto;opacity:0;transform:translateY(45px);transition:1s}
+section.show{opacity:1;transform:none}
+h2{font-family:'Playfair Display',serif;font-size:34px;color:#8a6414}
+.line{width:90px;height:2px;background:linear-gradient(90deg,transparent,#c9a227,transparent);margin:16px auto}
+p{line-height:1.85;color:#6d5a43}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.parents{font-size:15px;color:#7a5c2e}
+.card{background:#fff;border:1px solid #ead9a8;border-radius:22px;padding:28px 20px;box-shadow:0 15px 40px rgba(160,120,40,.13);margin-top:18px}
+.rings{font-size:66px;letter-spacing:-26px;animation:rings 2s ease infinite alternate}
+@keyframes rings{from{transform:scale(.92)}to{transform:scale(1.05)}}
+#scratchWrap{position:relative;width:300px;height:150px;margin:20px auto;border-radius:20px;overflow:hidden;border:1px solid #e6cf8a;background:#fff}
+#scratchDate{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:24px;color:#8a6414;padding:10px}
+#scratch{position:absolute;inset:0;touch-action:none}
+.count{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.count div{background:#fff;border:1px solid #ead9a8;border-radius:16px;padding:14px 10px;min-width:68px;box-shadow:0 10px 25px rgba(160,120,40,.12)}
+.count b{font-size:26px;color:#b8860b;display:block}
+canvas.fx{position:fixed;inset:0;pointer-events:none}
+#petals{z-index:40}#trail{z-index:60}#confetti{z-index:70}
+.verse{font-style:italic;color:#8a6414}
+</style>
+</head>
+<body>
+<canvas id="petals" class="fx"></canvas>
+<canvas id="trail" class="fx"></canvas>
+<canvas id="confetti" class="fx"></canvas>
+
+<div id="cover">
+  <div class="frame">
+    <p class="verse">Marriage is honourable in all. Heb 13:4</p>
+    <div class="mono">P & B</div>
+    <p class="small">Maddu's Wedding Invitation</p>
+    <div class="names">Prasanthi<br>&<br>Barnabas</div>
+    <p class="small">You Are Invited</p>
+    <button onclick="openInvite()">TAP TO OPEN</button>
+  </div>
+</div>
+
+<audio id="song" loop><source src="song.mp3" type="audio/mpeg"></audio>
+
+<section class="hero">
+  <div class="rings">💍💍</div>
+  <p class="verse">Marriage is honourable in all. Heb 13:4</p>
+  <div class="line"></div>
+  <p><b>Sri Maddu Nehamya (Atchiyyanaidu)</b><br><b>Smt. (Esther) Lakshmi</b></p>
+  <p>Solicit your gracious presence with family and friends on the holy occasion of the marriage of our Elder Daughter</p>
+  <div class="names" style="font-size:62px;margin-bottom:0">Prasanthi</div>
+  <p class="small">with</p>
+  <div class="names" style="font-size:62px;margin-bottom:0">Barnabas</div>
+  <p><b>(Bharan Kumar)</b></p>
+  <p class="parents">Younger Son of Sri Chitikela Appalanaidu (Bullabbai) (Late),<br>Smt. Esther (Gangathalli)<br>of Pedaboddepali, Narsipatnam, Anakapalli Dist.</p>
+</section>
+
+<section>
+  <h2>Scratch The Date</h2><div class="line"></div>
+  <div id="scratchWrap">
+    <div id="scratchDate"><span>Saturday, 9 January 2027</span><small>10:00 AM onwards</small></div>
+    <canvas id="scratch" width="300" height="150"></canvas>
+  </div>
+  <div class="count">
+    <div><b id="d">0</b>Days</div><div><b id="h">0</b>Hours</div>
+    <div><b id="m">0</b>Minutes</div><div><b id="s">0</b>Seconds</div>
+  </div>
+</section>
+
+<section>
+  <h2>Marriage Ceremony</h2><div class="line"></div>
+  <div class="card">
+    <p><b>Marriage Time</b><br>Saturday, 09th Jan. 2027 from 10 AM</p>
+    <div class="line"></div>
+    <p><b>Venue</b><br><b>SSV Function Hall</b><br>Opp. Sivalayam Arch, Pedabodepalli, Narsipatnam.</p>
+    <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=SSV+Function+Hall+Pedabodepalli+Narsipatnam">VIEW LOCATION</a><br>
+    <a class="btn" id="calBtn" target="_blank">ADD TO CALENDAR</a>
+  </div>
+  <div class="card">
+    <p><b>Chief Guest</b><br>Rev. K. Barnabas Garu<br>GUM & TAPPC General Secretary, Narsipatnam</p>
+    <div class="line"></div>
+    <p><b>Speaker</b><br>Rev. Reddy Yesupadam Garu</p>
+    <div class="line"></div>
+    <p><b>Solemnized By</b><br>Rev. A. Daniel Garu</p>
+  </div>
+  <div class="card">
+    <h2>Lunch</h2>
+    <p>Saturday, 09th Jan. 2027<br>from 12 noon onwards<br>at the Marriage Venue</p>
+  </div>
+</section>
+
+<section>
+  <div class="mono">P & B</div>
+  <div class="names">Thank You</div>
+  <p><b>Yours</b><br>Sri Maddu Nehamya (Atchiyyanaidu)<br>Smt. Esther (Lakshmi)</p>
+  <div class="line"></div>
+  <p class="verse">With Best Compliments from: Near & Dear</p>
+  <p style="font-size:12px;margin-top:15px">Shake your phone for a surprise 🎉</p>
+</section>
+
+<script>
+const WEDDING = new Date("2027-01-09T10:00:00");
+let end = new Date(WEDDING.getTime()+2*60*60*1000);
+let fmt = x => x.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+document.getElementById('calBtn').href =
+"https://calendar.google.com/calendar/render?action=TEMPLATE&text="+
+encodeURIComponent("Prasanthi & Barnabas Wedding")+
+"&dates="+fmt(WEDDING)+"/"+fmt(end)+
+"&location="+encodeURIComponent("SSV Function Hall, Opp. Sivalayam Arch, Pedabodepalli, Narsipatnam");
+
+function openInvite(){
+  document.getElementById('cover').classList.add('hide');
+  document.getElementById('song').play().catch(()=>{});
+  if(window.DeviceMotionEvent && DeviceMotionEvent.requestPermission){
+    DeviceMotionEvent.requestPermission().catch(()=>{});
+  }
+  burst();
+}
+let obs=new IntersectionObserver(e=>e.forEach(x=>{
+  if(x.isIntersecting)x.target.classList.add('show')
+}),{threshold:.12});
+document.querySelectorAll('section').forEach(s=>obs.observe(s));
+
+setInterval(()=>{
+  let diff=Math.max(0,WEDDING-new Date());
+  d.textContent=Math.floor(diff/86400000);
+  h.textContent=Math.floor(diff/3600000)%24;
+  m.textContent=Math.floor(diff/60000)%60;
+  s.textContent=Math.floor(diff/1000)%60;
+},1000);
+
+let sc=document.getElementById('scratch'),sx=sc.getContext('2d');
+sx.fillStyle='#c9a227';sx.fillRect(0,0,300,150);
+sx.fillStyle='#fff';sx.font='20px Poppins';sx.textAlign='center';
+sx.fillText('✨ Scratch Here ✨',150,80);
+sx.globalCompositeOperation='destination-out';
+let scratching=false;
+function scratchAt(e){
+  let r=sc.getBoundingClientRect();
+  let t=e.touches?e.touches[0]:e;
+  sx.beginPath();sx.arc(t.clientX-r.left,t.clientY-r.top,28,0,7);sx.fill();
+}
+sc.addEventListener('touchstart',e=>{scratching=true;scratchAt(e)},{passive:true});
+sc.addEventListener('touchmove',e=>{if(scratching)scratchAt(e)},{passive:true});
+sc.addEventListener('mousedown',e=>{scratching=true;scratchAt(e)});
+sc.addEventListener('mousemove',e=>{if(scratching)scratchAt(e)});
+addEventListener('mouseup',()=>scratching=false);
+addEventListener('touchend',()=>scratching=false);
+
+function size(c){c.width=innerWidth;c.height=innerHeight}
+let pc=document.getElementById('petals'),px=pc.getContext('2d');size(pc);
+let petals=Array.from({length:35},()=>({x:Math.random()*innerWidth,y:Math.random()*-innerHeight,r:Math.random()*7+5,s:Math.random()*1.2+.5,a:Math.random()*6}));
+(function drawPetals(){
+  px.clearRect(0,0,pc.width,pc.height);
+  petals.forEach(o=>{
+    px.save();px.translate(o.x,o.y);px.rotate(o.a);
+    px.fillStyle='rgba(255,183,197,.75)';
+    px.beginPath();px.ellipse(0,0,o.r,o.r/2,0,0,7);px.fill();px.restore();
+    o.y+=o.s;o.x+=Math.sin(o.a)*.6;o.a+=.01;
+    if(o.y>pc.height){o.y=-15;o.x=Math.random()*pc.width}
+  });
+  requestAnimationFrame(drawPetals);
+})();
+
+let tc=document.getElementById('trail'),tx=tc.getContext('2d');size(tc);
+let dust=[];
+addEventListener('touchmove',e=>{let t=e.touches[0];for(let i=0;i<4;i++)dust.push({x:t.clientX,y:t.clientY,r:Math.random()*3+1,l:1})},{passive:true});
+addEventListener('mousemove',e=>{for(let i=0;i<3;i++)dust.push({x:e.clientX,y:e.clientY,r:Math.random()*3+1,l:1})});
+(function drawDust(){
+  tx.clearRect(0,0,tc.width,tc.height);
+  dust=dust.filter(o=>o.l>0);
+  dust.forEach(o=>{tx.fillStyle='rgba(201,162,39,'+o.l+')';tx.beginPath();tx.arc(o.x,o.y,o.r,0,7);tx.fill();o.y-=.6;o.l-=.03});
+  requestAnimationFrame(drawDust);
+})();
+
+let cc=document.getElementById('confetti'),cx=cc.getContext('2d');size(cc);
+let pieces=[];
+function burst(){
+  for(let i=0;i<130;i++)pieces.push({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*12,vy:(Math.random()-.8)*12,r:Math.random()*6+3,l:1,c:['#c9a227','#f1d27a','#ffb7c5','#ffffff'][i%4]});
+}
+(function drawConfetti(){
+  cx.clearRect(0,0,cc.width,cc.height);
+  pieces=pieces.filter(o=>o.l>0);
+  pieces.forEach(o=>{cx.globalAlpha=o.l;cx.fillStyle=o.c;cx.fillRect(o.x,o.y,o.r,o.r*1.6);o.x+=o.vx;o.y+=o.vy;o.vy+=.25;o.l-=.012});
+  cx.globalAlpha=1;requestAnimationFrame(drawConfetti);
+})();
+let lastShake=0;
+addEventListener('devicemotion',e=>{
+  let a=e.accelerationIncludingGravity;if(!a)return;
+  let power=Math.abs(a.x)+Math.abs(a.y)+Math.abs(a.z);
+  if(power>45 && Date.now()-lastShake>1500){lastShake=Date.now();burst()}
+});
+addEventListener('resize',()=>{size(pc);size(tc);size(cc)});
+</script>
+</body>
+</html>
